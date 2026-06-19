@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vehicle Number Reader</title>
+  <link rel="stylesheet" href="/public/style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Vehicle Number Plate Reader</h1>
+
+    <form action="/read-plate" method="POST" enctype="multipart/form-data">
+      <input type="file" name="vehicleImage" accept="image/*" required />
+      <button type="submit">Read Plate</button>
+    </form>
+
+    <% if (error) { %>
+      <div class="error"><%= error %></div>
+    <% } %>
+
+    <% if (imagePath) { %>
+      <div class="preview">
+        <h3>Uploaded Image</h3>
+        <img src="<%= imagePath %>" alt="Uploaded vehicle image" />
+      </div>
+    <% } %>
+
+    <% if (result) { %>
+      <div class="result">
+        <h3>Result</h3>
+        <p><strong>Plate Number:</strong> <%= result.plate_number %></p>
+        <p><strong>Normalized:</strong> <%= result.normalized_plate_number %></p>
+        <p><strong>Confidence:</strong> <%= result.confidence %></p>
+        <p><strong>Country Hint:</strong> <%= result.country_hint %></p>
+        <p><strong>Notes:</strong> <%= result.notes %></p>
+      </div>
+    <% } %>
+  </div>
+</body>
+</html>
